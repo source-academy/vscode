@@ -15,9 +15,9 @@
       in {
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
-            # For dev ease of use, follow NodeJS version in source-academy/frontend
-            nodejs_20
-            (yarn-berry.override {nodejs = nodejs_20;})
+            # Node 24, as in every Source Academy repository (.node-version)
+            nodejs_24
+            (yarn-berry.override {nodejs = nodejs_24;})
           ];
         };
       }
