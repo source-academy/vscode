@@ -1,4 +1,4 @@
-// TODO: Move this file to src/features/editor/editor.ts
+// TODO(#113): Move this file to src/features/editor/editor.ts
 import * as vscode from "vscode";
 
 import config from "../utils/config";
@@ -50,7 +50,7 @@ export class Editor {
     return this.editor.document.getText();
   }
 
-  // TODO: This method is too loaded, it's not obvious it also shows the editor
+  // TODO(#113): This method is too loaded, it's not obvious it also shows the editor
   static async create(
     workspaceLocation: VscWorkspaceLocation,
     assessmentName: string,

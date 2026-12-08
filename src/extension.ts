@@ -9,7 +9,7 @@ import { LanguageClient } from "vscode-languageclient/node";
 import { canonicaliseLocation } from "./utils/misc";
 import config from "./utils/config";
 
-// TODO: Don't expose this object directly, create an interface via a wrapper class
+// TODO(#112): Don't expose this object directly, create an interface via a wrapper class
 export let client: LanguageClient;
 
 export let SOURCE_ACADEMY_ICON_URI: vscode.Uri;
@@ -37,7 +37,7 @@ export function activate(context: vscode.ExtensionContext) {
     "icon.svg",
   );
 
-  // TODO: Prompt the user to make this folder the default, and then set back to the config store.
+  // TODO(#112): Prompt the user to make this folder the default, and then set back to the config store.
 
   // Update user's workspace settings to associate .js to Source
   const workspaceFolder = canonicaliseLocation(config.workspaceFolder);
@@ -69,7 +69,7 @@ export function activate(context: vscode.ExtensionContext) {
       } else if (provider) {
         // SAML
         route = null;
-        // TODO: Let the frontend handle the contacting of backend, instead of us.
+        // TODO(#114): Let the frontend handle the contacting of backend, instead of us.
         // Then, remove backendBaseUrl from schema and altUrl from showPanel
         url = `${config.backendBaseUrl}/v2/auth/exchange?code=${code}&provider=${provider}`;
       }

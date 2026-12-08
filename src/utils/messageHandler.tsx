@@ -175,7 +175,7 @@ export class MessageHandler {
           break;
         case MessageTypeNames.LoginWithBrowser:
           let { route } = message;
-          // TODO: Remove this hack! This should be changed in the frontend
+          // TODO(#114): Remove this hack! This should be changed in the frontend
           route = route.replace("saml_redirect", "saml_redirect_vscode");
           vscode.env.openExternal(vscode.Uri.parse(route));
       }
