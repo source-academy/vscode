@@ -4,6 +4,8 @@
    <img src="./assets/icon.png" width="150">
 </p>
 
+Documentation: <https://docs.sourceacademy.org>.
+
 A Visual Studio Code extension for integration with [Source Academy](https://about.sourceacademy.org), an online experiential environment for computational thinking.
 
 It is available in the VS Code [Extension Marketplace](https://marketplace.visualstudio.com/items?itemName=source-academy.source-academy).
@@ -69,5 +71,5 @@ https://sourceacademy.org
 
 Check out our [developer guide](./docs/developer-guide.md) for instructions to setup and run the extension from source.
 
-Building needs Node 24 (the version in `.node-version`; see the [Node.js version](https://github.com/source-academy/documentation/blob/main/app/developer/node-version.md) page).
+Building needs Node 24 (the version in `.node-version`; see the [Node.js version](https://docs.sourceacademy.org/developer/node-version) page).
 The extension itself runs in the Node that VS Code brings, so its `@types/node` follows the oldest VS Code that `engines.vscode` allows (VS Code 1.93 runs Node 20), not Node 24.
