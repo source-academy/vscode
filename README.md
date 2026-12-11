@@ -72,4 +72,4 @@ https://sourceacademy.org
 Check out our [developer guide](./docs/developer-guide.md) for instructions to setup and run the extension from source.
 
 Building needs Node 24 (the version in `.node-version`; see the [Node.js version](https://docs.sourceacademy.org/developer/node-version) page).
-The extension itself runs in the Node that VS Code brings, so its `@types/node` follows the oldest VS Code that `engines.vscode` allows (VS Code 1.93 runs Node 20), not Node 24.
+The extension itself runs in the Node that VS Code brings, so its `@types/node` follows the oldest VS Code that `engines.vscode` allows. VS Code 1.123 is the first release with Node 24 (Electron 42), so `engines.vscode` is `^1.123.0` and `@types/node` is 24, the same as the build. `@types/vscode` is `^1.120.0`, the newest published version not above `engines.vscode` (typings are only published for releases that change the API). Raising the Node types again means raising `engines.vscode` first.
