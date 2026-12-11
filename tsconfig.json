@@ -6,6 +6,7 @@
     "outDir": "out",
     "lib": ["dom", "ES2022"],
     "sourceMap": true,
+    "skipLibCheck": true /* @types/node 24 clashes with the typings of vscode-jsonrpc 8.2 (MapIterator) */,
     "rootDir": "src",
     "strict": true /* enable all strict type-checking options */
     /* Additional Checks */
