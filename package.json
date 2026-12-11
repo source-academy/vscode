@@ -16,7 +16,7 @@
   "icon": "assets/icon.png",
   "engines": {
     "node": ">=24",
-    "vscode": "^1.93.0"
+    "vscode": "^1.123.0"
   },
   "main": "./out/extension.js",
   "contributes": {
@@ -145,10 +145,10 @@
   },
   "devDependencies": {
     "@types/lodash": "^4.17.9",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "@types/react": "^19.0.12",
     "@types/showdown": "^2.0.6",
-    "@types/vscode": "^1.93.0",
+    "@types/vscode": "^1.120.0",
     "@vscode/vsce": "^3.2.2",
     "esbuild": "^0.28.1",
     "husky": "^8.0.0",
