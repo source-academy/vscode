@@ -19,7 +19,7 @@ jobs:
       VERSION: ${{ steps.detect.outputs.VERSION }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Ensure commit is tagged
         id: detect
         run: |
@@ -39,13 +39,13 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Enable corepack for Yarn
         run: corepack enable
 
       - name: Setup NodeJS
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version-file: .node-version
           cache: yarn
@@ -55,7 +55,7 @@ jobs:
       - name: Package
         run: yarn run package
       - name: Publish extension on Releases tab
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: source-academy-${{ needs.version.outputs.VERSION }}.vsix
       - name: Publish extension on VS Code Marketplace
