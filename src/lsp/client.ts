@@ -52,7 +52,7 @@ export function activateLspClient(context: ExtensionContext) {
   client.start();
   return client;
 
-  // TODO: Combine this functionality with existing language selector
+  // TODO(#112): Combine this functionality with existing language selector
   // context.subscriptions.push(
   //   commands.registerCommand("sourcejs.setLanguageVersion", async () => {
   //     const versions = [

@@ -15,6 +15,6 @@ export async function runLanguagePicker(context: vscode.ExtensionContext) {
 
   await context.workspaceState.update("language", result);
 
-  // TODO: Make status bar subscribe to state change rather than calling
+  // TODO(#112): Make status bar subscribe to state change rather than calling
   updateStatusBar(context);
 }
