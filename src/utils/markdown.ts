@@ -3,7 +3,7 @@
 // conversion
 // Keeps dependency surface minimal (one package)
 
-import DOMPurify from "dompurify";
+import sanitizeHtml from "sanitize-html";
 import { Converter } from "showdown";
 
 // A singleton converter instance (Showdown initialisation is expensive)
@@ -15,10 +15,28 @@ const converter = new Converter({
   openLinksInNewWindow: true,
 });
 
+// This runs in the extension host, which has no DOM.
+const sanitizeOptions: sanitizeHtml.IOptions = {
+  allowedTags: [...sanitizeHtml.defaults.allowedTags, "img", "input", "del"],
+  allowedAttributes: {
+    ...sanitizeHtml.defaults.allowedAttributes,
+    a: ["href", "name", "target", "rel"],
+    code: ["class"],
+    input: ["type", "checked", "disabled"],
+    th: ["style"],
+    td: ["style"],
+    li: ["style"],
+  },
+  allowedStyles: {
+    "*": {
+      "text-align": [/^(left|center|right)$/],
+      "list-style-type": [/^none$/],
+    },
+  },
+};
+
 export function markdownToHtml(markdown: string): string {
-  const rawHtml = converter.makeHtml(markdown);
-  // DOMPurify drops `target` by default, which openLinksInNewWindow sets.
-  return DOMPurify.sanitize(rawHtml, { ADD_ATTR: ["target"] });
+  return sanitizeHtml(converter.makeHtml(markdown), sanitizeOptions);
 }
 
 export default markdownToHtml;
