@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
       - name: Lint
-        # TODO: Add proper linting command
+        # TODO(#115): Add proper linting command
         run: yarn format
 
   test:

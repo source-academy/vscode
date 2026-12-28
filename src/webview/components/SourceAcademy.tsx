@@ -60,7 +60,7 @@ const SourceAcademy: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    // TODO: Hacky way to update mcq panel, standard onClick handlers don't work
+    // TODO(#114): Hacky way to update mcq panel, standard onClick handlers don't work
     const highlightSelection = (
       assessment: string,
       qid: number,
