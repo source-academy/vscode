@@ -3,6 +3,7 @@
 // conversion
 // Keeps dependency surface minimal (one package)
 
+import DOMPurify from "dompurify";
 import { Converter } from "showdown";
 
 // A singleton converter instance (Showdown initialisation is expensive)
@@ -14,18 +15,10 @@ const converter = new Converter({
   openLinksInNewWindow: true,
 });
 
-// Very small sanitiser: strips <script> tags and dangerous inline event attrs.
-const sanitize = (html: string): string => {
-  // Remove script/style tags completely
-  let safe = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "");
-  // Remove on*="..." inline event handlers
-  safe = safe.replace(/ on\w+="[^"]*"/g, "");
-  return safe;
-};
-
 export function markdownToHtml(markdown: string): string {
   const rawHtml = converter.makeHtml(markdown);
-  return sanitize(rawHtml);
+  // DOMPurify drops `target` by default, which openLinksInNewWindow sets.
+  return DOMPurify.sanitize(rawHtml, { ADD_ATTR: ["target"] });
 }
 
 export default markdownToHtml;
