@@ -3,6 +3,7 @@
 // conversion
 // Keeps dependency surface minimal (one package)
 
+import sanitizeHtml from "sanitize-html";
 import { Converter } from "showdown";
 
 // A singleton converter instance (Showdown initialisation is expensive)
@@ -14,18 +15,28 @@ const converter = new Converter({
   openLinksInNewWindow: true,
 });
 
-// Very small sanitiser: strips <script> tags and dangerous inline event attrs.
-const sanitize = (html: string): string => {
-  // Remove script/style tags completely
-  let safe = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "");
-  // Remove on*="..." inline event handlers
-  safe = safe.replace(/ on\w+="[^"]*"/g, "");
-  return safe;
+// This runs in the extension host, which has no DOM.
+const sanitizeOptions: sanitizeHtml.IOptions = {
+  allowedTags: [...sanitizeHtml.defaults.allowedTags, "img", "input", "del"],
+  allowedAttributes: {
+    ...sanitizeHtml.defaults.allowedAttributes,
+    a: ["href", "name", "target", "rel"],
+    code: ["class"],
+    input: ["type", "checked", "disabled"],
+    th: ["style"],
+    td: ["style"],
+    li: ["style"],
+  },
+  allowedStyles: {
+    "*": {
+      "text-align": [/^(left|center|right)$/],
+      "list-style-type": [/^none$/],
+    },
+  },
 };
 
 export function markdownToHtml(markdown: string): string {
-  const rawHtml = converter.makeHtml(markdown);
-  return sanitize(rawHtml);
+  return sanitizeHtml(converter.makeHtml(markdown), sanitizeOptions);
 }
 
 export default markdownToHtml;
