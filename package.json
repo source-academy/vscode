@@ -168,5 +168,8 @@
     "showdown": "^2.1.0",
     "vscode-languageclient": "^9.0.1"
   },
-  "packageManager": "yarn@4.6.0"
+  "packageManager": "yarn@4.6.0",
+  "resolutions": {
+    "node-gyp": "^13.2.0"
+  }
 }
